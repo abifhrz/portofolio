@@ -1,0 +1,489 @@
+/* ===== Monochrome tokens ===== */
+:root {
+  --paper: #f4f4f4;
+  --ink: #0a0a0a;
+  --line: #0a0a0a;
+  --muted: #6b6b6b;
+  --surface: #ffffff;
+  --hover: #e6e6e6;
+  --dot: 10, 10, 10;
+  --max: 760px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+:root[data-theme="dark"] {
+  --paper: #0a0a0a;
+  --ink: #f4f4f4;
+  --line: #f4f4f4;
+  --muted: #9a9a9a;
+  --surface: #161616;
+  --hover: #222222;
+  --dot: 244, 244, 244;
+}
+
+/* ===== Commit Mono (fontsource CDN) ===== */
+@font-face {
+  font-family: "Commit Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/commit-mono@5.0.20/files/commit-mono-latin-400-normal.woff2") format("woff2");
+}
+
+/* ===== Layout ===== */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: var(--paper);
+  border-bottom: 2px solid var(--line);
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.nav-link {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.nav-link:hover {
+  color: var(--ink);
+  background: var(--hover);
+}
+
+.nav-link.is-active {
+  color: var(--ink);
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.stage-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.35s ease;
+  will-change: transform;
+  touch-action: pan-y;
+}
+
+.section {
+  flex: 0 0 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: 3rem 1.5rem;
+}
+
+.section.is-active {
+  animation: fade-in 0.35s ease both;
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+}
+
+.display {
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.lead {
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+/* ===== Projects ===== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.project-card:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.project-title {
+  font-weight: 700;
+}
+
+.project-desc {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.project-card:hover .project-desc {
+  color: var(--paper);
+}
+
+.project-link {
+  margin-top: auto;
+  align-self: flex-start;
+  font-size: 0.85rem;
+  border-bottom: 1px solid currentColor;
+}
+
+/* ===== Summary 2-column ===== */
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: start;
+}
+
+.summary-media {
+  flex-shrink: 0;
+}
+
+.photo-4x6 {
+  width: 180px;
+  max-width: 100%;
+  border: 2px solid var(--line);
+  background: var(--surface);
+}
+
+.summary-label {
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  margin: 1.5rem 0 1rem;
+}
+
+.facts {
+  border-top: 1px solid var(--line);
+}
+
+.facts li {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 0 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.facts-key {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.facts-val {
+  font-weight: 700;
+}
+
+.heading {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  margin-bottom: 1.5rem;
+}
+
+/* ===== Lists ===== */
+.list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.list-item {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 0.25rem 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.list-item--pdf {
+  grid-template-columns: 7rem 1fr auto;
+  align-items: start;
+}
+
+.list-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+
+.list-year {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.list-title {
+  font-weight: 700;
+}
+
+.list-sub {
+  grid-column: 2;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ===== Tags ===== */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skills-sub {
+  margin: 1.5rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+}
+
+/* ===== Language list ===== */
+.lang {
+  border-top: 1px solid var(--line);
+}
+
+.lang-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.lang-name {
+  font-weight: 700;
+}
+
+.lang-desc {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: right;
+}
+
+.tag {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.tag:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ===== Links ===== */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.links a {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+  transition: opacity 0.15s ease;
+}
+
+.links a:hover {
+  opacity: 0.6;
+}
+
+/* ===== Footer ===== */
+.footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  border-top: 2px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ===== Pager ===== */
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pager-btn {
+  min-width: 2rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.pager-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.pager-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  background: none;
+  color: inherit;
+}
+
+.pager-info {
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+/* ===== Modal PDF ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal-inner {
+  position: relative;
+  width: min(820px, 100%);
+  height: min(82vh, 920px);
+  background: var(--surface);
+  border: 2px solid var(--line);
+}
+
+.modal-inner iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.modal-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--surface);
+}
+
+.modal-close {
+  position: absolute;
+  top: -2.75rem;
+  right: 0;
+  padding: 0.35rem 0.7rem;
+  border: 2px solid var(--paper);
+  border-radius: 2px;
+  color: var(--paper);
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  background: var(--paper);
+  color: #000;
+}
+
+@media (max-width: 540px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+  .summary-media {
+    order: -1;
+  }
+  .photo-4x6 {
+    width: 140px;
+  }
+  .facts li {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+  .list-item {
+    grid-template-columns: 1fr;
+  }
+  .list-sub {
+    grid-column: 1;
+  }
+  .list-item--pdf {
+    grid-template-columns: 1fr;
+  }
+  .list-actions {
+    justify-content: flex-start;
+    margin-top: 0.5rem;
+  }
+  .lang-item {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .lang-desc {
+    text-align: left;
+  }
+}

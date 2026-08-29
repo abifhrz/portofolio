@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Abi Fahrezi</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <nav class="nav" aria-label="Navigasi utama">
+      <button class="nav-link is-active" data-nav="summary">Summary</button>
+      <button class="nav-link" data-nav="education">Education</button>
+      <button class="nav-link" data-nav="skills">Skills</button>
+      <button class="nav-link" data-nav="experience">Experience</button>
+      <button class="nav-link" data-nav="projects">Projects</button>
+      <button class="nav-link" data-nav="contact">Contact</button>
+      <button id="theme-toggle" class="nav-link" type="button" aria-label="Toggle dark mode">◐ theme</button>
+    </nav>
+  </header>
+
+  <main class="stage">
+    <div class="stage-track">
+    <section id="summary" class="section is-active" data-section="summary">
+      <div class="summary-grid">
+        <div class="summary-text">
+          <p class="eyebrow">// summary</p>
+          <h1 class="display">Halo, saya Abi Fahrezi.</h1>
+          <p class="lead">Hai, saya Abi Fahrezi, berasal dari Rokan Hilir, Riau. Saat ini menempuh pendidikan S1 Teknik Elektro di Universitas Sumatera Utara.</p>
+
+          <p class="summary-label">// tujuan</p>
+          <p class="lead">Pada saat ini hanya ingin fokus ke pendidikan tinggi, untuk memperluas relasi dan membangun pengalaman serta kemampuan yang dibutuhkan untuk terjun ke lapangan pekerjaan sesungguhnya.</p>
+        </div>
+        <div class="summary-media">
+          <img src="assets/img/4x6.png" alt="Foto 4x6" class="photo-4x6" />
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="section" data-section="education">
+      <p class="eyebrow">// education</p>
+      <h2 class="heading">Education</h2>
+      <ul class="list">
+        <li class="list-item">
+          <span class="list-year">2014-2020</span>
+          <span class="list-title">SD Swasta Sei Balam</span>
+          <span class="list-sub"></span>
+        </li>
+      </ul>
+      <ul class="list">
+        <li class="list-item">
+          <span class="list-year">2020-2023</span>
+          <span class="list-title">SMP Swasta Tunas Bangsa</span>
+          <span class="list-sub"></span>
+        </li>
+      </ul>
+      <ul class="list">
+        <li class="list-item">
+          <span class="list-year">2023-2026</span>
+          <span class="list-title">SMA Swasta Tunas Bangsa</span>
+          <span class="list-sub">Jurusan IPA</span>
+          <span class="list-sub">Grade Mean : 93,9</span>
+        </li>
+      </ul>
+      <ul class="list">
+        <li class="list-item">
+          <span class="list-year">2026-Now </span>
+          <span class="list-title">Universitas Sumatera Utara</span>
+          <span class="list-sub">S1 Teknik Elektro</span>
+        </li>
+      </ul>
+    </section>
+
+    <section id="skills" class="section" data-section="skills">
+      <p class="eyebrow">// skills</p>
+      <h2 class="heading">Skills</h2>
+      <div class="tags">
+        <span class="tag">Desain Grafis</span>
+        <span class="tag">Video Editing</span>
+        <span class="tag">Social Media</span>
+        <span class="tag">Petani Sawit</span>
+        <span class="tag">Kimia</span>
+      </div>
+      <p class="skills-sub">// tools</p>
+      <div class="tags">
+        <span class="tag">CapCut</span>
+        <span class="tag">Adobe</span>
+        <span class="tag">Mesin Semprot</span>
+        <span class="tag">Dodos</span>
+      </div>
+      <p class="skills-sub">// bahasa</p>
+      <div class="lang">
+        <div class="lang-item">
+          <span class="lang-name">Indonesia</span>
+          <span class="lang-desc">native bahasa indonesian speaker.</span>
+        </div>
+        <div class="lang-item">
+          <span class="lang-name">English</span>
+          <span class="lang-desc">formal words and professional use only.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section" data-section="experience">
+      <p class="eyebrow">// experience</p>
+      <h2 class="heading">Experience</h2>
+      <ul class="list">
+        <li class="list-item">
+          <span class="list-year">2023-2026</span>
+          <span class="list-title">Pemanen</span>
+          <span class="list-sub">Berpengalaman dalam penggunaan dodos di perkebunan kelapa sawit, terlibat langsung dari proses produksi sampai distribusi.<span>
+        </li>
+      </ul>
+      <ul class="list">
+        <li class="list-item">
+          <span class="list-year">2023-2026</span>
+          <span class="list-title">Pemupuk</span>
+          <span class="list-sub">Bertanggung jawab penuh dalam pemupukan di perkebunan kelapa sawit, mengatur dosis pupuk, penggunaan KCL, MOP, Borate, dan Dolomit.</span>
+        </li>
+      </ul>
+      <ul class="list">
+        <li class="list-item">
+          <span class="list-year">2023-2026</span>
+          <span class="list-title">Tukang Semprot</span>
+          <span class="list-sub">Memperbaiki dan mengatur persebaran gulma dengan mesin semprot seperti knapsack sprayer, handal dan memiliki pengalaman dalam penggunaan mesin semprot.</span>
+        </li>
+      </ul>
+      <ul class="list">
+        <li class="list-item">
+          <span class="list-year">2023-2024</span>
+          <span class="list-title">Ketua PDD OSIS</span>
+          <span class="list-sub">Handal dalam mengatur dan mengorganisir tim di OSIS untuk kebutuhan sosial media dari feeds instagram, youtube video dan post facebook. Menyesuaikan niche pendidikan dengan desain yang tren.</span>
+        </li>
+      </ul>
+      <ul class="list">
+        <li class="list-item list-item--pdf">
+          <span class="list-year">2025</span>
+          <span class="list-body">
+            <span class="list-title">FLS3N</span>
+            <span class="list-sub">Juara 1 Lomba FLS3N Tingkat Kabupaten di Kabupaten Rokan Hilir</span>
+          </span>
+          <span class="list-actions">
+            <button class="tag" type="button" data-img="assets/img/sertifikat_fls3n.webp">Lomba Desain</button>
+          </span>
+        </li>
+      </ul>
+      <ul class="list">
+        <li class="list-item list-item--pdf">
+          <span class="list-year">2025</span>
+          <span class="list-body">
+            <span class="list-title">OSN</span>
+            <span class="list-sub">Lolos OSN-K Kimia</span>
+          </span>
+          <span class="list-actions">
+            <button class="tag" type="button" data-pdf="assets/pdf/olimpiade.pdf">Sertifikat</button>
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <section id="projects" class="section" data-section="projects">
+      <p class="eyebrow">// projects</p>
+      <h2 class="heading">Projects</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <h3 class="project-title">Tes Pauli</h3>
+          <p class="project-desc">Web App untuk persiapan latihan tes pauli.</p>
+          <a class="project-link" href="https://abifhrz.github.io/tespauli/" target="_blank" rel="noopener">lihat →</a>
+        </article>
+        <article class="project-card">
+          <h3 class="project-title">Project Baru</h3>
+          <p class="project-desc">Belom ada project baru.</p>
+          <a class="project-link" href="#">lihat →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section" data-section="contact">
+      <p class="eyebrow">// contact</p>
+      <h2 class="heading">Contact</h2>
+      <ul class="links">
+        <li><a href="https://instagram.com/abifhrz19">instagram</a></li>
+        <li><a href="https://github.com/abifhrz" target="_blank" rel="noopener">github</a></li>
+      </ul>
+    </section>
+    </div>
+  </main>
+
+  <div id="pdf-modal" class="modal" hidden>
+    <div class="modal-inner">
+      <button id="pdf-close" class="modal-close" type="button" aria-label="Tutup">✕</button>
+      <iframe id="pdf-frame" title="Sertifikat"></iframe>
+      <img id="pdf-img" alt="Sertifikat" hidden />
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Jangkrik Alaska</span>
+    <div class="pager">
+      <button class="pager-btn" type="button" data-dir="prev" aria-label="Sebelumnya">←</button>
+      <span class="pager-info"><span id="pager-num">01 / 05</span> · <span id="pager-name">Summary</span></span>
+      <button class="pager-btn" type="button" data-dir="next" aria-label="Berikutnya">→</button>
+    </div>
+    <span class="footer-mono">← → swipe · 1–5</span>
+  </footer>
+
+  <script src="js/canvas.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
