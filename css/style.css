@@ -209,6 +209,17 @@ body {
   animation: fade-in 0.35s ease both;
 }
 
+.ascii-art {
+  font-family: "Commit Mono", ui-monospace, "Courier New", monospace;
+  color: var(--ink);
+  white-space: pre;
+  font-size: clamp(0.35rem, 1.4vw, 0.8rem);
+  line-height: 1;
+  margin: 1.5rem 0 0;
+  overflow: hidden;
+  user-select: none;
+}
+
 .eyebrow {
   color: var(--muted);
   font-size: 0.8rem;
@@ -277,6 +288,10 @@ body {
   align-items: start;
 }
 
+.summary-grid + .eyebrow {
+  margin-top: 2.5rem;
+}
+
 .summary-media {
   flex-shrink: 0;
 }
@@ -292,7 +307,7 @@ body {
   color: var(--muted);
   font-size: 0.8rem;
   letter-spacing: 0.1em;
-  margin: 1.5rem 0 1rem;
+  margin: 1.5rem 0 2rem;
 }
 
 .facts {
@@ -417,6 +432,20 @@ body {
 .tag:hover {
   background: var(--ink);
   color: var(--paper);
+}
+
+/* action buttons in Experience mimic Contact links */
+.list-actions .tag {
+  border: none;
+  border-radius: 0;
+  padding: 0 0 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+.list-actions .tag:hover {
+  background: none;
+  color: inherit;
+  opacity: 0.6;
 }
 
 /* ===== Links ===== */

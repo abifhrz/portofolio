@@ -11,8 +11,7 @@
   const nextBtn = document.querySelector('.pager-btn[data-dir="next"]');
   let current = 0;
 
-  const DECODE_GLYPHS = "!<>-_\\/[]{}—=+*^?#________";
-  const FRAME_CHARS = "─│┌┐└┘";
+  const DECODE_GLYPHS = "!<>-_\\/[]{}—=+*^?#________█▄▀▌▐░▒▓╔═╗║╚╝";
   const reduceMotion =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -37,7 +36,7 @@
       let out = "";
       for (let i = 0; i < total; i++) {
         const c = chars[i];
-        if (c === "\n" || c === " " || FRAME_CHARS.indexOf(c) !== -1) {
+        if (c === "\n" || c === " ") {
           out += c;
         } else {
           const lockAt = (i / total) * 0.8 + 0.1;
@@ -57,7 +56,7 @@
   const TXT =
     ".eyebrow,.display,.lead,.heading,.summary-label,.skills-sub," +
     ".list-year,.list-title,.list-sub,.tag,.project-title," +
-    ".project-desc,.project-link,.lang-name,.lang-desc,.links a";
+    ".project-desc,.project-link,.lang-name,.lang-desc,.links a,.ascii-art";
 
   function decodeSection(sec) {
     if (!sec) return;
