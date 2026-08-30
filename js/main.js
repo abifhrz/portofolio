@@ -19,9 +19,11 @@
       track.style.transition = "";
       track.style.transform = "translateX(" + -idx * 100 + "%)";
     }
-    navLinks.forEach((el) =>
-      el.classList.toggle("is-active", el.dataset.nav === name)
-    );
+    navLinks.forEach((el) => {
+      const on = el.dataset.nav === name;
+      el.classList.toggle("is-active", on);
+      if (on) el.scrollIntoView({ inline: "center", block: "nearest" });
+    });
     sections.forEach((sec, i) => {
       const match = i === idx;
       sec.classList.toggle("is-active", match);
