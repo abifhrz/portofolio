@@ -11,6 +11,61 @@
   const nextBtn = document.querySelector('.pager-btn[data-dir="next"]');
   let current = 0;
 
+  const DECODE_GLYPHS = "!<>-_\\/[]{}—=+*^?#________";
+  const FRAME_CHARS = "─│┌┐└┘";
+  const reduceMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function playDecode(el) {
+    if (!el || el._decoding) return;
+    const finalText = el.dataset.final || el.textContent;
+    el.dataset.final = finalText;
+    if (reduceMotion) {
+      el.textContent = finalText;
+      return;
+    }
+    const chars = Array.from(finalText);
+    const total = chars.length;
+    const duration = 650;
+    const start = performance.now();
+    el._decoding = true;
+    function randGlyph() {
+      return DECODE_GLYPHS[Math.floor(Math.random() * DECODE_GLYPHS.length)];
+    }
+    function tick(now) {
+      const t = Math.min(1, (now - start) / duration);
+      let out = "";
+      for (let i = 0; i < total; i++) {
+        const c = chars[i];
+        if (c === "\n" || c === " " || FRAME_CHARS.indexOf(c) !== -1) {
+          out += c;
+        } else {
+          const lockAt = (i / total) * 0.8 + 0.1;
+          out += t >= lockAt ? c : randGlyph();
+        }
+      }
+      el.textContent = out;
+      if (t < 1) requestAnimationFrame(tick);
+      else {
+        el.textContent = finalText;
+        el._decoding = false;
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  const TXT =
+    ".eyebrow,.display,.lead,.heading,.summary-label,.skills-sub," +
+    ".list-year,.list-title,.list-sub,.tag,.project-title," +
+    ".project-desc,.project-link,.lang-name,.lang-desc,.links a";
+
+  function decodeSection(sec) {
+    if (!sec) return;
+    sec.querySelectorAll(TXT).forEach((el, i) => {
+      setTimeout(() => playDecode(el), i * 45);
+    });
+  }
+
   function activate(name) {
     const idx = order.indexOf(name);
     if (idx === -1) return;
@@ -30,6 +85,8 @@
       if (match) sec.scrollTop = 0;
       if (typeof sec.inert !== "undefined") sec.inert = !match;
     });
+    const activeSec = sections[idx];
+    decodeSection(activeSec);
     if (pagerNum) {
       pagerNum.textContent =
         String(idx + 1).padStart(2, "0") + " / 0" + order.length;
@@ -112,6 +169,29 @@
     } else if (e.key >= "1" && e.key <= String(order.length)) {
       activate(order[parseInt(e.key, 10) - 1]);
     }
+  });
+
+  if ("IntersectionObserver" in window && sections.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) decodeSection(entry.target);
+        });
+      },
+      { threshold: 0.6 }
+    );
+    sections.forEach((s) => io.observe(s));
+  }
+
+  sections.forEach((s) => {
+    let atTop = true;
+    s.addEventListener("scroll", () => {
+      if (atTop && s.scrollTop > 40) atTop = false;
+      else if (!atTop && s.scrollTop < 4) {
+        atTop = true;
+        decodeSection(s);
+      }
+    });
   });
 
   activate(order[0]);
