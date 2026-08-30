@@ -183,17 +183,6 @@
     sections.forEach((s) => io.observe(s));
   }
 
-  sections.forEach((s) => {
-    let atTop = true;
-    s.addEventListener("scroll", () => {
-      if (atTop && s.scrollTop > 40) atTop = false;
-      else if (!atTop && s.scrollTop < 4) {
-        atTop = true;
-        decodeSection(s);
-      }
-    });
-  });
-
   activate(order[0]);
 
   const yearEl = document.getElementById("year");
